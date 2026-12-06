@@ -1,0 +1,42 @@
+units("mm")
+
+# FDM Hangar Base Tile with Default 3.5 mm Underside Hidden LED Wire Channel & Alignment Pin Sockets
+tile_w = 180.0
+tile_d = 180.0
+tile_h = 16.0
+pin_d = 6.0
+pin_clear = 0.25
+sock_r = (pin_d + pin_clear) / 2
+sock_depth = 9.0
+
+# Underside wire routing (3.5 mm deep, 6.0 mm wide, exits at +Y rear edge)
+_wire_x = box(tile_w - 28.0, 6.0, 3.6, at=(0, 0, 1.7))
+_wire_y = box(6.0, tile_d / 2 + 2.0, 3.6, at=(0, tile_d / 4 + 0.5, 1.7))
+
+# Top deck functional trenches (>= 1.2 mm wide, FDM printable)
+_groove_l = box(1.6, 130.0, 1.4, at=(-48.0, 0, tile_h - 0.4))
+_groove_r = box(1.6, 130.0, 1.4, at=(48.0, 0, tile_h - 0.4))
+_pit = box(54.0, 44.0, 3.2, at=(0, 18.0, tile_h - 1.2))
+
+# Side alignment pin sockets (left/right/back)
+_sock_x_l = cyl(sock_r, sock_depth + 1.0, segs=32, axis=x, at=(-tile_w / 2 + sock_depth / 2 - 0.4, -45.0, tile_h / 2))
+_sock_x_l2 = cyl(sock_r, sock_depth + 1.0, segs=32, axis=x, at=(-tile_w / 2 + sock_depth / 2 - 0.4, 45.0, tile_h / 2))
+_sock_x_r = cyl(sock_r, sock_depth + 1.0, segs=32, axis=x, at=(tile_w / 2 - sock_depth / 2 + 0.4, -45.0, tile_h / 2))
+_sock_x_r2 = cyl(sock_r, sock_depth + 1.0, segs=32, axis=x, at=(tile_w / 2 - sock_depth / 2 + 0.4, 45.0, tile_h / 2))
+_sock_y_b = cyl(sock_r, sock_depth + 1.0, segs=32, axis=y, at=(-45.0, tile_d / 2 - sock_depth / 2 + 0.4, tile_h / 2))
+_sock_y_b2 = cyl(sock_r, sock_depth + 1.0, segs=32, axis=y, at=(45.0, tile_d / 2 - sock_depth / 2 + 0.4, tile_h / 2))
+
+hangar_base_fdm = box(tile_w, tile_d, tile_h, z0=0)
+  | bevel(vertical, 3.0, segs=1)
+  | cut(_wire_x)
+  | cut(_wire_y)
+  | cut(_groove_l)
+  | cut(_groove_r)
+  | cut(_pit)
+  | cut(_sock_x_l)
+  | cut(_sock_x_l2)
+  | cut(_sock_x_r)
+  | cut(_sock_x_r2)
+  | cut(_sock_y_b)
+  | cut(_sock_y_b2)
+  | mat("uc_armor_gray", color=(0.76, 0.78, 0.81), roughness=0.55)

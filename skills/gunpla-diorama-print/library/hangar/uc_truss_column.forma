@@ -1,0 +1,31 @@
+units("mm")
+
+# Federation Hangar 45-deg Overhang-Safe Truss Column (FDM-ready >= 2.2 mm struts)
+col_h = 168.0
+col_w = 24.0
+col_d = 24.0
+strut_t = 3.2
+
+_foot = box(col_w + 8.0, col_d + 8.0, 6.0, z0=0) | bevel(top_rim, 1.5, segs=1)
+_cap = box(col_w + 6.0, col_d + 6.0, 6.0, z0=col_h - 6.0) | bevel(bottom_rim, 1.5, segs=1)
+
+_post = box(4.5, 4.5, col_h - 4.0, z0=2.0)
+_posts = _post
+  | move(-col_w / 2 + 2.25, -col_d / 2 + 2.25, 0)
+  | add(_post, at=(col_w / 2 - 2.25, -col_d / 2 + 2.25, 0))
+  | add(_post, at=(-col_w / 2 + 2.25, col_d / 2 - 2.25, 0))
+  | add(_post, at=(col_w / 2 - 2.25, col_d / 2 - 2.25, 0))
+
+_diag_a = box(strut_t, strut_t, 28.0) | rot(0, 45, 0)
+_diag_b = box(strut_t, strut_t, 28.0) | rot(0, -45, 0)
+_ring = box(col_w - 2.0, col_d - 2.0, 3.0)
+
+_brace_f = _diag_a | add(_diag_b)
+
+uc_truss_column = _foot
+  | add(_cap)
+  | add(_posts)
+  | add(_ring, at=[(0, 0, 32.0 + i * 24.0) for i in range(6)])
+  | add(_brace_f, at=[(0, -col_d / 2 + 2.2, 20.0 + i * 24.0) for i in range(6)])
+  | add(_brace_f, at=[(0, col_d / 2 - 2.2, 20.0 + i * 24.0) for i in range(6)])
+  | mat("uc_gunmetal", color=(0.24, 0.26, 0.29), metallic=0.75, roughness=0.38)

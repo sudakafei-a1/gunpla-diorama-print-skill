@@ -1,0 +1,30 @@
+units("mm")
+
+# SLA Human-Scale Anchor: Catwalk Platform + 1/144 Handrail (7.6 mm tall, 0.9 mm bar) + Maintenance Ladder
+# Pure flat glue mounting surfaces (no pin holes on small SLA parts)
+deck_w = 56.0
+deck_d = 18.0
+deck_t = 2.0
+rail_h = 7.6
+bar_t = 0.95
+
+_posts = cyl(0.55, rail_h, segs=12, z0=deck_t)
+_top_rail = box(deck_w - 2.0, bar_t, bar_t, at=(0, -deck_d / 2 + 1.0, deck_t + rail_h - bar_t / 2))
+_mid_rail = box(deck_w - 2.0, bar_t, bar_t, at=(0, -deck_d / 2 + 1.0, deck_t + rail_h * 0.5))
+
+sla_catwalk = box(deck_w, deck_d, deck_t, z0=0)
+  | add(_posts, at=[(-24.0, -deck_d / 2 + 1.0, 0), (-8.0, -deck_d / 2 + 1.0, 0), (8.0, -deck_d / 2 + 1.0, 0), (24.0, -deck_d / 2 + 1.0, 0)])
+  | add(_top_rail)
+  | add(_mid_rail)
+  | mat("hazard_yellow", color=(0.88, 0.66, 0.14), roughness=0.42)
+
+# Maintenance Ladder (SLA, 1/144 scale: ~7 mm wide, 0.9 mm rungs, 42 mm tall)
+lad_h = 42.0
+lad_w = 6.8
+_rail_l = box(0.95, 1.2, lad_h, z0=0)
+_rung = box(lad_w - 0.6, 0.95, 0.95)
+sla_ladder = _rail_l | move(-lad_w / 2, 0, 0)
+  | add(_rail_l, at=(lad_w / 2, 0, 0))
+  | add(_rung, at=[(0, 0, 3.0 + i * 3.5) for i in range(11)])
+  | move(0, 22.0, 0)
+  | mat("hazard_yellow", color=(0.88, 0.66, 0.14), roughness=0.42)

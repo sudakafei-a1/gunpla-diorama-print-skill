@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "description": "Built-in Gunpla diorama parametric modules (verified watertight via forma --strict)",
+  "items": [
+    {
+      "id": "builtin_alignment_pin",
+      "name": "Alignment Pin (6mm Chamfered)",
+      "category": "connectors",
+      "process": "fdm",
+      "file": "connectors/alignment_pin.forma",
+      "params": { "d_pin": 6.0, "h_pin": 15.0 },
+      "min_print_notes": "Independent alignment pin for large FDM/SLA structural blocks."
+    },
+    {
+      "id": "builtin_tolerance_card",
+      "name": "5-Min Pin Tolerance Calibration Card",
+      "category": "connectors",
+      "process": "fdm",
+      "file": "connectors/tolerance_card.forma",
+      "params": { "d_pin": 6.0, "clearances_mm": [0.15, 0.20, 0.25, 0.30] },
+      "min_print_notes": "Print together with test pin to calibrate filament/resin fit."
+    },
+    {
+      "id": "builtin_hangar_base_wired",
+      "name": "Federation Hangar Base Tile (Wired)",
+      "category": "hangar",
+      "process": "fdm",
+      "file": "hangar/base_tile_wired.forma",
+      "params": { "tile_w": 180.0, "tile_d": 180.0, "tile_h": 16.0, "pin_clear": 0.25 },
+      "min_print_notes": "Includes 3.5 mm underside hidden LED wire channel and side pin sockets."
+    },
+    {
+      "id": "builtin_armor_panel_layered",
+      "name": "RG/UC Layered Blast Wall & Armor Plate",
+      "category": "hangar",
+      "process": "hybrid",
+      "file": "hangar/armor_panel_layered.forma",
+      "params": { "wall_w": 120.0, "wall_t": 16.0, "wall_h": 160.0 },
+      "min_print_notes": "Wall frame [FDM] + separate 2.2 mm flat-back layered armor overlay [SLA/FDM] with flat decal zone."
+    },
+    {
+      "id": "builtin_uc_truss_column",
+      "name": "Federation 45-deg Overhang-Safe Truss Column",
+      "category": "hangar",
+      "process": "fdm",
+      "file": "hangar/uc_truss_column.forma",
+      "params": { "col_h": 168.0, "col_w": 24.0, "strut_t": 3.2 },
+      "min_print_notes": "45-deg bracing avoids steep unsupported bridges."
+    },
+    {
+      "id": "builtin_sla_catwalk_ladder",
+      "name": "Human-Scale Catwalk & Maintenance Ladder",
+      "category": "hangar",
+      "process": "sla",
+      "file": "hangar/sla_catwalk_ladder.forma",
+      "params": { "rail_h": 7.6, "bar_t": 0.95, "lad_h": 42.0 },
+      "min_print_notes": "1/144 human-scale anchor; pure flat bottom for CA glue."
+    },
+    {
+      "id": "builtin_catapult_deck_module",
+      "name": "Battleship Catapult Deck (Launch Countdown)",
+      "category": "catapult",
+      "process": "hybrid",
+      "file": "catapult/catapult_deck_module.forma",
+      "params": { "deck_w": 200.0, "deck_d": 140.0, "deck_h": 14.0 },
+      "min_print_notes": "FDM base with 3.5 mm wire channel + 32-deg half-retracted blast shield + SLA foot clamps."
+    },
+    {
+      "id": "builtin_blender_terrain",
+      "name": "High-Realism Crater & Rock Terrain Generator",
+      "category": "terrain",
+      "process": "sla",
+      "file": "terrain/blender_terrain_template.py",
+      "params": { "width": 120.0, "depth": 120.0, "height": 24.0, "hollow": true, "wall": 2.2, "drain_d": 3.5 },
+      "min_print_notes": "Headless Blender procedural displacement + Voxel Remesh + SLA hollow/drain holes."
+    }
+  ]
+}

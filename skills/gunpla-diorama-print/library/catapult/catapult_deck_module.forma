@@ -1,0 +1,42 @@
+units("mm")
+
+# Federation Battleship Catapult Deck Module ("launch_countdown" T-10s narrative archetype)
+# FDM base with 3.5 mm underside wire channel + rails + half-retracted blast shield + SLA foot clamps
+deck_w = 200.0
+deck_d = 140.0
+deck_h = 14.0
+
+_wire_ch = box(deck_w - 24.0, 6.0, 3.6, at=(0, 0, 1.7))
+_wire_exit = box(6.0, deck_d / 2 + 2.0, 3.6, at=(0, deck_d / 4 + 0.5, 1.7))
+_rail_slot_l = box(deck_w - 16.0, 8.0, 3.0, at=(0, -24.0, deck_h - 1.0))
+_rail_slot_r = box(deck_w - 16.0, 8.0, 3.0, at=(0, 24.0, deck_h - 1.0))
+_sock_r1 = cyl(3.125, 10.0, segs=32, axis=x, at=(deck_w / 2 - 4.5, -42.0, deck_h / 2))
+_sock_r2 = cyl(3.125, 10.0, segs=32, axis=x, at=(deck_w / 2 - 4.5, 42.0, deck_h / 2))
+
+catapult_deck_fdm = box(deck_w, deck_d, deck_h, z0=0)
+  | bevel(vertical, 3.0, segs=1)
+  | cut(_wire_ch)
+  | cut(_wire_exit)
+  | cut(_rail_slot_l)
+  | cut(_rail_slot_r)
+  | cut(_sock_r1)
+  | cut(_sock_r2)
+  | mat("uc_deck_slate", color=(0.42, 0.46, 0.52), roughness=0.52)
+
+# Half-retracted Blast Shield (32 deg launch countdown narrative angle, flat glue base strip)
+_shield_panel = box(8.0, 76.0, 44.0, z0=0)
+  | bevel(top_rim, 1.5, segs=1)
+  | rot(0, -32, 0)
+  | move(-58.0, 0, deck_h - 1.0)
+_shield_base = box(14.0, 76.0, 4.0, at=(-58.0, 0, deck_h + 1.5))
+blast_shield_fdm = _shield_base
+  | add(_shield_panel)
+  | cut(box(30.0, 82.0, 18.0, at=(-58.0, 0, deck_h - 9.0)))
+  | mat("uc_armor_gray", color=(0.76, 0.78, 0.81), roughness=0.55)
+
+# SLA Launch Foot Clamps (flat bottom for CA glue into rail slots, resting cleanly at 11.5 mm)
+_clamp = box(18.0, 7.4, 6.0, z0=11.5) | bevel(top_rim, 1.2, segs=1)
+sla_foot_clamp_l = _clamp | move(-12.0, -24.0, 0)
+  | mat("hazard_yellow", color=(0.88, 0.66, 0.14), roughness=0.42)
+sla_foot_clamp_r = _clamp | move(-12.0, 24.0, 0)
+  | mat("hazard_yellow", color=(0.88, 0.66, 0.14), roughness=0.42)

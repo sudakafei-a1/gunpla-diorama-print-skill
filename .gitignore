@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.DS_Store
+Thumbs.db
+*.stl
+*.3mf
+*.glb
+*.obj
+*.step
+*.blend
+tools.json
+cold_index.json
+projects/
+_library/
+calibration/

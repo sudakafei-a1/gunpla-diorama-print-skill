@@ -1,0 +1,10 @@
+units("mm")
+
+# Independent Alignment Pin (FDM/SLA structural block connector)
+# Nominal diameter: 6.0 mm, total height: 15.0 mm, 0.5 mm end chamfers
+d_pin = 6.0
+h_pin = 15.0
+r = d_pin / 2
+
+pin = revolve([(0.0, 0.0), (r - 0.5, 0.0), (r, 0.5), (r, h_pin - 0.5), (r - 0.5, h_pin), (0.0, h_pin)], segs=48)
+  | mat("pin_gray", color=(0.45, 0.48, 0.52), roughness=0.45)

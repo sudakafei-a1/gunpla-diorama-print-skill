@@ -1,0 +1,31 @@
+units("mm")
+
+# 5-Minute Pin Tolerance Calibration Card (+0.15 / +0.20 / +0.25 / +0.30 mm diametral clearance)
+# Print both parts together (--scene), test-fit the 6.0 mm pin into holes 1..4
+d_pin = 6.0
+card_w = 72.0
+card_d = 26.0
+card_h = 8.0
+
+_notch = box(3.0, 4.0, 2.0)
+_lbl1 = text3d("15", height=4.2, depth=1.0) | move(-22.5, -8.5, card_h - 0.6)
+_lbl2 = text3d("20", height=4.2, depth=1.0) | move(-7.5, -8.5, card_h - 0.6)
+_lbl3 = text3d("25", height=4.2, depth=1.0) | move(7.5, -8.5, card_h - 0.6)
+_lbl4 = text3d("30", height=4.2, depth=1.0) | move(22.5, -8.5, card_h - 0.6)
+
+calib_card = box(card_w, card_d, card_h, z0=0)
+  | bevel(vertical, 2.5, segs=1)
+  | cut(cyl((d_pin + 0.15) / 2, card_h + 2, segs=48), at=(-22.5, 3.0, card_h / 2))
+  | cut(cyl((d_pin + 0.20) / 2, card_h + 2, segs=48), at=(-7.5, 3.0, card_h / 2))
+  | cut(cyl((d_pin + 0.25) / 2, card_h + 2, segs=48), at=(7.5, 3.0, card_h / 2))
+  | cut(cyl((d_pin + 0.30) / 2, card_h + 2, segs=48), at=(22.5, 3.0, card_h / 2))
+  | cut(_lbl1)
+  | cut(_lbl2)
+  | cut(_lbl3)
+  | cut(_lbl4)
+  | mat("calib_card", color=(0.76, 0.78, 0.81), roughness=0.55)
+
+r = d_pin / 2
+test_pin = revolve([(0.0, 0.0), (r - 0.5, 0.0), (r, 0.5), (r, 14.5), (r - 0.5, 15.0), (0.0, 15.0)], segs=48)
+  | move(0, 24.0, 0)
+  | mat("calib_pin", color=(0.88, 0.66, 0.14), roughness=0.45)
