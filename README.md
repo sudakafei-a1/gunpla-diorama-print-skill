@@ -167,4 +167,5 @@ gunpla-diorama-print-skill/
 ## 致谢与许可
 
 - 本 Skill 的核心硬表面建模与打印体检能力外部调用了优秀的开源项目：[`wrong-nebula/forma`](https://github.com/wrong-nebula/forma)、[`Blender`](https://www.blender.org/)、[`mikedh/trimesh`](https://github.com/mikedh/trimesh)、[`elalish/manifold`](https://github.com/elalish/manifold)、[`f3d-app/f3d`](https://github.com/f3d-app/f3d) 与 [`sn4k3/UVtools`](https://github.com/sn4k3/UVtools)。
-- 本仓库中的 Skill 文档、工程规范、原创参数化 `.forma` 模板及 Python 编排脚本采用 **[MIT License](./LICENSE)** 开源，不含任何第三方商业或受限模型资产。
+- **上游协议**：[`wrong-nebula/forma`](https://github.com/wrong-nebula/forma)（含 `forma` 与 `forma-print`）采用 **GPLv3**；Blender、trimesh、manifold、F3D、UVtools 等其余第三方工具沿用各自原始开源协议。本仓库仅通过外部命令调用上游程序，未拷贝、链接或嵌入其源码。
+- **本仓库协议**：仓库内的 Skill 文档、工程规范、原创参数化 `.forma` 模板及 Python 编排脚本采用 **[MIT License](./LICENSE)**；该 MIT 范围仅覆盖上述自带内容，不含任何第三方商业或受限模型资产，也不改变上游 GPLv3 组件的许可义务。

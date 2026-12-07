@@ -85,4 +85,5 @@ python skills/gunpla-diorama-print/scripts/diorama_cli.py export rx78_bay
 
 ## License
 
-All Skill documentation, specifications, original `.forma` templates, and Python orchestration scripts in this repository are released under the **[MIT License](./LICENSE)**. No third-party or copyrighted mesh assets are included.
+- **Upstream components**: [`wrong-nebula/forma`](https://github.com/wrong-nebula/forma) (including `forma` and `forma-print`) is licensed under **GPLv3**. Other third-party tools such as Blender, trimesh, manifold, F3D, and UVtools remain under their own original open-source licenses. This repository invokes those upstream programs only as external commands; no upstream source code has been copied, linked, or embedded.
+- **This repository**: All Skill documentation, specifications, original `.forma` templates, and Python orchestration scripts in this repository are released under the **[MIT License](./LICENSE)**. The MIT scope covers only these bundled materials; it does not include any third-party or copyrighted mesh assets, and does not change the licensing obligations of the upstream GPLv3 components.
