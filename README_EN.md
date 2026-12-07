@@ -45,6 +45,21 @@ Built around a **Frozen Narrative Moment** workflow inspired by **GBWC / ORAZAKU
 
 ---
 
+## Core Design Principles & Engineering Rules
+
+1. **Narrative Moment First × Six Competition Laws**
+   - Four built-in Gunpla narrative motifs: `launch_countdown`, `emergency_repair`, `breach_defense`, and `ruins_standoff`.
+   - Rule-of-thirds asymmetric offset, leading-line composition, 60–70% clean angled-armor negative space against 30–40% localized high-density mechanical focus, plus at least two human-scale anchors (e.g. 1.1 m railings, access ladders).
+   - **Printability red line**: Use independent `1.0–2.0 mm` layered armor plates instead of fragile micro-engraved lines; leave flat, bordered areas for decals or masking paint; avoid raised relief text smaller than `4 mm`.
+2. **Dual-Track FDM + SLA Splitting × Scale-Locked Physical Floors**
+   - **`[FDM]`**: Large bases, blast walls, main frames, and catapult decks; supports generic presets such as `compact_180`, `standard_220`, and `large_256`.
+   - **`[SLA]`**: Rails, ladders, mechanical arms, pipes, high-realism rock, craters, and exposed-rebar fracture sections.
+   - **Joinery rule**: Large structural parts use independent alignment pins (Gate 1 adjustable clearance, built-in 5-minute tolerance calibration card); small detail parts use flat glue faces directly.
+3. **Separated Hot Library vs. Cold Archive (`_library/`)**
+   - Use `scan-cold` / `ingest` to deduplicate and clean assets from an optional read-only cold archive by `STL > GLB > OBJ > BLEND > FBX`. All assets live in the hot workspace as self-contained `.stl` files plus F3D thumbnails and `catalog.json`, with no dependency on the original cold archive paths.
+
+---
+
 ## Quick Installation
 
 1. **Install the Skill**:
@@ -72,13 +87,58 @@ Built around a **Frozen Narrative Moment** workflow inspired by **GBWC / ORAZAKU
 ## Quickstart CLI
 
 ```bash
+# 1. Detect local tools and refresh config/tools.json
 python skills/gunpla-diorama-print/scripts/diorama_cli.py detect
+
+# 2. Generate a 5-minute pin tolerance calibration card (+0.15 / +0.20 / +0.25 / +0.30 mm)
 python skills/gunpla-diorama-print/scripts/diorama_cli.py calib
-python skills/gunpla-diorama-print/scripts/diorama_cli.py init rx78_bay --scale 1/144 --size 220x220x180 --theme hangar
+
+# 3. Index the optional read-only cold archive (deduplicated, ad-filtered)
+python skills/gunpla-diorama-print/scripts/diorama_cli.py scan-cold --root <COLD_ARCHIVE_DIR>
+
+# 4. Ingest an asset or pack into the self-contained hot library
+python skills/gunpla-diorama-print/scripts/diorama_cli.py ingest "<query_or_path>" \
+  --cold-root <COLD_ARCHIVE_DIR> --scale 1/144 --process sla
+
+# 5. Initialize a 1/144 hangar scene (Gate 1)
+python skills/gunpla-diorama-print/scripts/diorama_cli.py init rx78_bay \
+  --scale 1/144 --size 220x220x180 --theme hangar
+
+# 6. Generate 4-view preview, SVG blueprint, and F3D SSAO review render (Gate 2)
 python skills/gunpla-diorama-print/scripts/diorama_cli.py preview rx78_bay
-python skills/gunpla-diorama-print/scripts/diorama_cli.py terrain rx78_bay --width 120 --depth 120 --height 24 --hollow
+
+# 7. Optional: generate a hollowed high-realism SLA terrain/crater block
+python skills/gunpla-diorama-print/scripts/diorama_cli.py terrain rx78_bay \
+  --width 120 --depth 120 --height 24 --hollow
+
+# 8. Run dual-track FDM/SLA DFM audit and heatmaps (Gate 3)
 python skills/gunpla-diorama-print/scripts/diorama_cli.py dfm rx78_bay
+
+# 9. Promote a reviewed part into the reusable hot library
+python skills/gunpla-diorama-print/scripts/diorama_cli.py promote-part rx78_bay <part_name> --process sla
+
+# 10. Export dual-format FDM/SLA (.3mf + per-part .stl) and BOM.md
 python skills/gunpla-diorama-print/scripts/diorama_cli.py export rx78_bay
+
+# 11. Optional post-slice SLA QA with UVtools
+python skills/gunpla-diorama-print/scripts/diorama_cli.py check-resin <slice_file>
+```
+
+---
+
+## Directory Structure
+
+```text
+gunpla-diorama-print-skill/
+├── assets/                                  # Original template renders and DFM heatmap examples
+├── skills/gunpla-diorama-print/
+│   ├── SKILL.md                             # Agent skill entry point and 3-Gate workflow
+│   ├── references/                          # Aesthetics, print engineering, terrain, asset ingest specs
+│   ├── library/                             # Built-in parametric .forma templates and Blender terrain scripts
+│   └── scripts/                             # detect_tools / mesh_postprocess / diorama_cli
+├── README.md
+├── README_EN.md
+└── LICENSE                                  # MIT License
 ```
 
 ---
